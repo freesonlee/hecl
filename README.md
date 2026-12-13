@@ -28,11 +28,20 @@ Or with Go alone:
 go install github.com/freesonlee/hecl/cmd/hecl@latest && hecl skill install
 ```
 
-While the repository is private, set `GOPRIVATE=github.com/freesonlee/*` first and
-make sure git can authenticate to GitHub over HTTPS or an SSH `insteadOf` rule.
-
 From a release archive, unpack it and run `sh install.sh`. To make the archives:
 `scripts/release.sh 0.1.0` (writes `dist/`).
+
+| Platform | Archive suffix |
+| --- | --- |
+| macOS, Apple Silicon | `darwin-arm64.tar.gz` |
+| macOS, Intel | `darwin-amd64.tar.gz` |
+| Linux, x86-64 | `linux-amd64.tar.gz` |
+| Linux, ARM64 | `linux-arm64.tar.gz` |
+| Windows, x86-64 | `windows-amd64.zip` |
+
+The macOS binaries are not notarized. If you downloaded an archive with a browser
+and macOS refuses to run `hecl`, run `xattr -d com.apple.quarantine hecl` in the
+unpacked folder before `sh install.sh`.
 
 ## Develop
 
@@ -50,3 +59,7 @@ go build -o bin/hecl ./cmd/hecl
 - `.Values` comes from the root module's tfvars and `-f` files, with whole
   variables replaced rather than deep-merged.
 - `.vscode/selected-tfvars.json` and `main.stacks.yaml` are not read.
+
+## License
+
+[MIT](LICENSE)
