@@ -1,0 +1,15 @@
+resource.random_pet.suffix:
+  length: 2
+
+{{- range $name, $note := .Values.notes }}
+module.note_{{ $name }}:
+  source: ../modules/note
+  file_name: "{{ include "prefix" $ }}-{{ $name }}-${random_pet.suffix.id}.txt"
+  note: ${var.notes.{{ $name }}}
+{{- end }}
+
+output.files:
+  value:
+    {{- range $name, $note := .Values.notes }}
+    {{ $name }}: ${module.note_{{ $name }}.path}
+    {{- end }}

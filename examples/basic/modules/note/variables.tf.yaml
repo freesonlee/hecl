@@ -1,0 +1,5 @@
+variable.file_name:
+  type: string
+
+variable.note:
+  elementTypeOf: ${rootVar.notes}

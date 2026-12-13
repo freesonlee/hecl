@@ -1,0 +1,9 @@
+resource.local_file.note:
+  filename: ${path.root}/out/${var.file_name}
+  content: {{ .Values.note.text | toJson }}
+  {{- with .Values.note.mode }}
+  file_permission: {{ . | quote }}
+  {{- end }}
+
+output.path:
+  value: ${local_file.note.filename}
